@@ -193,28 +193,32 @@ let inline componentInteractionCreateHandle
     let getCurrentPage () =
         e.Message.Components
         |> Seq.tryPick (fun row ->
-            row.Components
-            |> Seq.tryPick (fun x ->
-                let id = x.CustomId
+            if row.Type = ComponentType.ActionRow then // todo: test it!
+                let row = row :?> Entities.DiscordActionRowComponent
+                row.Components
+                |> Seq.tryPick (fun x ->
+                    let id = x.CustomId
 
-                match Interaction.ComponentState.TryDeserialize setting.Id id with
-                | Some res ->
-                    match res with
-                    | Ok (state: ComponentState<'SortBy, 'CustomData>) ->
-                        match state.ComponentId with
-                        | ComponentId.PaginationButtonId ->
-                            let paginationButton = x :?> Entities.DiscordButtonComponent
-                            let page =
-                                let label = paginationButton.Label
-                                let slashIndex = label.IndexOf "/"
-                                int label.[..slashIndex - 1]
-                            Some page
-                        | x ->
+                    match ComponentState.TryDeserialize setting.Id id with
+                    | Some res ->
+                        match res with
+                        | Ok (state: ComponentState<'SortBy, 'CustomData>) ->
+                            match state.ComponentId with
+                            | ComponentId.PaginationButtonId ->
+                                let paginationButton = x :?> Entities.DiscordButtonComponent
+                                let page =
+                                    let label = paginationButton.Label
+                                    let slashIndex = label.IndexOf "/"
+                                    int label.[..slashIndex - 1]
+                                Some page
+                            | x ->
+                                None
+                        | _ ->
                             None
-                    | _ ->
-                        None
-                | _ -> None
-            )
+                    | _ -> None
+                )
+            else
+                None
         )
 
     let update mapPage (innerData: InnerSettings<'SortBy, 'CustomData>) = // (sortBy: 'SortBy option) customData =
