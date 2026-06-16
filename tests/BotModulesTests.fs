@@ -75,7 +75,7 @@ let commandParserTests =
                 "Note: The error occurred at the end of the input stream."
                 "Expecting: integer number (32-bit, signed)"
                 ""
-            ] |> String.concat "\r\n"
+            ] |> String.concat System.Environment.NewLine
 
         createTest
             (Error errMsg)
