@@ -329,11 +329,11 @@ module InteractionCommand =
                     | SlashCommand c ->
                         c.Command
                 )
-            client.add_Ready(Emzi0767.Utilities.AsyncEventHandler (fun client _ ->
+            client.add_Ready(fun client _ ->
                 awaiti <| client.BulkOverwriteGlobalApplicationCommandsAsync rawCommands
 
                 Task.CompletedTask
-            ))
+            )
 
             let menuCommands =
                 commands
@@ -343,7 +343,7 @@ module InteractionCommand =
                 )
                 |> List.ofArray
 
-            client.add_ContextMenuInteractionCreated(Emzi0767.Utilities.AsyncEventHandler (fun client e ->
+            client.add_ContextMenuInteractionCreated(fun client e ->
                 let isHandled =
                     menuCommands
                     |> List.exactlyFold
@@ -359,7 +359,7 @@ module InteractionCommand =
                         false
 
                 Task.CompletedTask
-            ))
+            )
 
             let slashCommands =
                 commands
@@ -369,7 +369,7 @@ module InteractionCommand =
                 )
                 |> List.ofArray
 
-            client.add_InteractionCreated(Emzi0767.Utilities.AsyncEventHandler (fun client e ->
+            client.add_InteractionCreated(fun client e ->
                 let isHandled =
                     slashCommands
                     |> List.exactlyFold
@@ -385,7 +385,7 @@ module InteractionCommand =
                         false
 
                 Task.CompletedTask
-            ))
+            )
 
 type DataOrUrl =
     | Data of string

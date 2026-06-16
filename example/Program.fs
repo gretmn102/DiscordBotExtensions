@@ -68,19 +68,19 @@ let main argv =
         (fun _ _ -> ())
         client
 
-    client.add_Ready(Emzi0767.Utilities.AsyncEventHandler (fun client readyEventArgs ->
+    client.add_Ready(fun client readyEventArgs ->
         client.Logger.LogInformation(botEventId, "Client is ready to process events.")
 
         Task.CompletedTask
-    ))
+    )
 
-    client.add_ClientErrored(Emzi0767.Utilities.AsyncEventHandler (fun client e ->
+    client.add_ClientErrored(fun client e ->
         client.Logger.LogError(botEventId, e.Exception, "Exception occured", [||])
 
         Task.CompletedTask
-    ))
+    )
 
-    client.add_GuildDownloadCompleted(Emzi0767.Utilities.AsyncEventHandler (fun client e ->
+    client.add_GuildDownloadCompleted(fun client e ->
         let status =
             "Test"
 
@@ -88,7 +88,7 @@ let main argv =
         awaiti <| client.UpdateStatusAsync(activity)
 
         Task.CompletedTask
-    ))
+    )
 
     awaiti <| client.ConnectAsync()
 

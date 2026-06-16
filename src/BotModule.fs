@@ -71,11 +71,11 @@ module BotModule =
                 |> PrefixCommandParser.initCommandParser
             PrefixCommandParser.start prefix botId pcommands
 
-        client.add_Ready (Emzi0767.Utilities.AsyncEventHandler (fun client e ->
+        client.add_Ready (fun client e ->
             parseExcludeCommands := Some (createParseExcludeCommands client.CurrentUser.Id)
 
             Task.CompletedTask
-        ))
+        )
 
         let schedulers =
             botModules
@@ -85,7 +85,7 @@ module BotModule =
 
         let schedulersIsLoaded = ref false
 
-        client.add_GuildDownloadCompleted (Emzi0767.Utilities.AsyncEventHandler (fun client e ->
+        client.add_GuildDownloadCompleted (fun client e ->
             logger.LogInformation(botEventId, "Guild download completed.")
 
             if not schedulersIsLoaded.Value then
@@ -98,28 +98,28 @@ module BotModule =
                 schedulersIsLoaded.Value <- true
 
             Task.CompletedTask
-        ))
+        )
 
         let guildAvailableHandlers =
             botModules
             |> Array.choose (fun x ->
                 x.GuildAvailableHandler
             )
-        client.add_GuildAvailable(Emzi0767.Utilities.AsyncEventHandler (fun client e ->
+        client.add_GuildAvailable(fun client e ->
             logger.LogInformation(botEventId, sprintf "Guild \"%s\" (%d) available" e.Guild.Name e.Guild.Id)
 
             guildAvailableHandlers
             |> Array.iter (fun f -> f e)
 
             Task.CompletedTask
-        ))
+        )
 
         let messageCreateHandlers =
             botModules
             |> Array.choose (fun x ->
                 x.MessageCreateEventHandle
             )
-        client.add_MessageCreated (Emzi0767.Utilities.AsyncEventHandler (fun client e ->
+        client.add_MessageCreated (fun client e ->
             let authorId = e.Author.Id
             let botId = client.CurrentUser.Id
 
@@ -145,31 +145,31 @@ module BotModule =
             |> Array.iter (fun f -> f (client, e))
 
             Task.CompletedTask
-        ))
+        )
 
         let messageDeletedHandlers =
             botModules
             |> Array.choose (fun x ->
                 x.MessageDeletedHandler
             )
-        client.add_MessageDeleted (Emzi0767.Utilities.AsyncEventHandler (fun client e ->
+        client.add_MessageDeleted (fun client e ->
             messageDeletedHandlers
             |> Array.iter (fun f -> f e)
 
             Task.CompletedTask
-        ))
+        )
 
         let guildRoleDeletedHandlers =
             botModules
             |> Array.choose (fun x ->
                 x.GuildRoleDeletedHandler
             )
-        client.add_GuildRoleDeleted (Emzi0767.Utilities.AsyncEventHandler (fun client e ->
+        client.add_GuildRoleDeleted (fun client e ->
             guildRoleDeletedHandlers
             |> Array.iter (fun f -> f e)
 
             Task.CompletedTask
-        ))
+        )
 
         let componentInteractionCreatedHandlers =
             botModules
@@ -177,7 +177,7 @@ module BotModule =
                 x.ComponentInteractionCreateHandle
             )
             |> List.ofArray
-        client.add_ComponentInteractionCreated (Emzi0767.Utilities.AsyncEventHandler (fun client e ->
+        client.add_ComponentInteractionCreated (fun client e ->
             let isHandled =
                 componentInteractionCreatedHandlers
                 |> List.exactlyFold
@@ -191,103 +191,103 @@ module BotModule =
                 appsHubResp client e
 
             Task.CompletedTask
-        ))
+        )
 
         let voiceStateUpdatedHandlers =
             botModules
             |> Array.choose (fun x ->
                 x.VoiceStateUpdatedHandler
             )
-        client.add_VoiceStateUpdated (Emzi0767.Utilities.AsyncEventHandler (fun client e ->
+        client.add_VoiceStateUpdated (fun client e ->
             voiceStateUpdatedHandlers
             |> Array.iter (fun f -> f e)
 
             Task.CompletedTask
-        ))
+        )
 
         let guildMemberAddedHandlers =
             botModules
             |> Array.choose (fun x ->
                 x.GuildMemberAddedHandler
             )
-        client.add_GuildMemberAdded (Emzi0767.Utilities.AsyncEventHandler (fun client e ->
+        client.add_GuildMemberAdded (fun client e ->
             guildMemberAddedHandlers
             |> Array.iter (fun f -> f e)
 
             Task.CompletedTask
-        ))
+        )
 
         let guildMemberRemovedHandlers =
             botModules
             |> Array.choose (fun x ->
                 x.GuildMemberRemovedHandler
             )
-        client.add_GuildMemberRemoved (Emzi0767.Utilities.AsyncEventHandler (fun client e ->
+        client.add_GuildMemberRemoved (fun client e ->
             guildMemberRemovedHandlers
             |> Array.iter (fun f -> f e)
 
             Task.CompletedTask
-        ))
+        )
 
         let guildMemberUpdatedHandlers =
             botModules
             |> Array.choose (fun x ->
                 x.GuildMemberUpdatedHandler
             )
-        client.add_GuildMemberUpdated (Emzi0767.Utilities.AsyncEventHandler (fun client e ->
+        client.add_GuildMemberUpdated (fun client e ->
             guildMemberUpdatedHandlers
             |> Array.iter (fun f -> f e)
 
             Task.CompletedTask
-        ))
+        )
 
         let messageReactionAddedHandlers =
             botModules
             |> Array.choose (fun x ->
                 x.MessageReactionAddedHandler
             )
-        client.add_MessageReactionAdded (Emzi0767.Utilities.AsyncEventHandler (fun client e ->
+        client.add_MessageReactionAdded (fun client e ->
             messageReactionAddedHandlers
             |> Array.iter (fun f -> f (client, e))
 
             Task.CompletedTask
-        ))
+        )
 
         let messageReactionAddedHandlers =
             botModules
             |> Array.choose (fun x ->
                 x.MessageReactionRemoved
             )
-        client.add_MessageReactionRemoved (Emzi0767.Utilities.AsyncEventHandler (fun client e ->
+        client.add_MessageReactionRemoved (fun client e ->
             messageReactionAddedHandlers
             |> Array.iter (fun f -> f (client, e))
 
             Task.CompletedTask
-        ))
+        )
 
         let inviteCreatedHandlers =
             botModules
             |> Array.choose (fun x ->
                 x.InviteCreatedHandler
             )
-        client.add_InviteCreated (Emzi0767.Utilities.AsyncEventHandler (fun client e ->
+        client.add_InviteCreated (fun client e ->
             inviteCreatedHandlers
             |> Array.iter (fun f -> f e)
 
             Task.CompletedTask
-        ))
+        )
 
         let inviteDeletedHandlers =
             botModules
             |> Array.choose (fun x ->
                 x.InviteDeletedHandler
             )
-        client.add_InviteDeleted (Emzi0767.Utilities.AsyncEventHandler (fun client e ->
+        client.add_InviteDeleted (fun client e ->
             inviteDeletedHandlers
             |> Array.iter (fun f -> f e)
 
             Task.CompletedTask
-        ))
+        )
 
         let componentInteractionCreatedHandlers =
             botModules
@@ -295,7 +295,7 @@ module BotModule =
                 x.ModalSubmit
             )
             |> List.ofArray
-        client.add_ModalSubmitted (Emzi0767.Utilities.AsyncEventHandler (fun client e ->
+        client.add_ModalSubmitted (fun client e ->
             let isHandled =
                 componentInteractionCreatedHandlers
                 |> List.exactlyFold
@@ -306,19 +306,19 @@ module BotModule =
                     false
 
             Task.CompletedTask
-        ))
+        )
 
         let componentInteractionCreatedHandlers =
             botModules
             |> Array.choose (fun x ->
                 x.TypingStarted
             )
-        client.add_TypingStarted (Emzi0767.Utilities.AsyncEventHandler (fun client e ->
+        client.add_TypingStarted (fun client e ->
             componentInteractionCreatedHandlers
             |> Array.iter (fun f -> f (client, e))
 
             Task.CompletedTask
-        ))
+        )
 
         let InteractionCommands: InteractionCommand.Commands =
             botModules
