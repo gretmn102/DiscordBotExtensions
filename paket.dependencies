@@ -1,18 +1,18 @@
+strategy: min
 storage: none
 source https://api.nuget.org/v3/index.json
 
 framework: netstandard2.0, netcoreapp3.1
-nuget FSharp.Core
-nuget DSharpPlus == 4.3
-nuget DSharpPlus.Rest == 4.3
-nuget FParsec
-nuget SixLabors.ImageSharp == 1.0.4
-nuget SixLabors.Fonts == 1.0.0-beta15
-nuget MongoDB.Driver
+nuget FSharp.Core >= 6.0.7 lowest_matching: true
+nuget DSharpPlus >= 4.3 lowest_matching: true
+nuget DSharpPlus.Rest >= 4.3 lowest_matching: true
+nuget FParsec >= 1.1.1 lowest_matching: true
+nuget SixLabors.ImageSharp >= 1.0.4 lowest_matching: true
+nuget SixLabors.Fonts >= 1.0.0-beta15 lowest_matching: true
+nuget MongoDB.Driver >= 2.13.2 lowest_matching: true
 
 source https://gitlab.com/api/v4/projects/28574921/packages/nuget/index.json
-storage: none
-nuget FSharpMyExt prerelease
+nuget FSharpMyExt >= 2.0.0-prerelease.9 lowest_matching: true
 nuget FHttp >= 0.3.0 lowest_matching: true
 
 group Test
@@ -22,16 +22,17 @@ group Test
     framework: netcoreapp3.1
 
     nuget FSharp.Core >= 6.0.7 lowest_matching: true
-    nuget Fuchu
+    nuget Fuchu >= 1.1 lowest_matching: true
     nuget MongoDB.Driver >= 2.13.2 lowest_matching: true
 
 group Build
     source https://api.nuget.org/v3/index.json
-    framework: netstandard2.0
     storage: none
+    strategy: min
+    framework: netstandard2.0
 
-    nuget FSharp.Core
-    nuget Fake.Core.ReleaseNotes
-    nuget Fake.Core.Target
-    nuget Fake.DotNet.Cli
-    nuget Fake.IO.FileSystem
+    nuget FSharp.Core >= 4.7.2 lowest_matching: true
+    nuget Fake.Core.ReleaseNotes >= 5.20.4 lowest_matching: true
+    nuget Fake.Core.Target >= 5.20.4 lowest_matching: true
+    nuget Fake.DotNet.Cli >= 5.20.4 lowest_matching: true
+    nuget Fake.IO.FileSystem >= 5.20.4 lowest_matching: true
