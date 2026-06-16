@@ -4,8 +4,8 @@ source https://api.nuget.org/v3/index.json
 
 framework: netstandard2.0, netcoreapp3.1
 nuget FSharp.Core >= 6.0.7 lowest_matching: true
-nuget DSharpPlus >= 4.3 lowest_matching: true
-nuget DSharpPlus.Rest >= 4.3 lowest_matching: true
+nuget DSharpPlus >= 4.5.2 lowest_matching: true
+nuget DSharpPlus.Rest >= 4.5.2 lowest_matching: true
 nuget FParsec >= 1.1.1 lowest_matching: true
 nuget SixLabors.ImageSharp >= 1.0.4 lowest_matching: true
 nuget SixLabors.Fonts >= 1.0.0-beta15 lowest_matching: true
